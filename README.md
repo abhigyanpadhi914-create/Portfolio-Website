@@ -1,5 +1,7 @@
 # Abhigyan Padhi — Portfolio Website
 
+**Live Website:** [https://abhigyan-padhi-portfolio.web.app/](https://abhigyan-padhi-portfolio.web.app/)
+
 Interactive 3D portfolio website for **Abhigyan Padhi**, an Embedded & Robotics Engineer and Creative Developer. Built with React, TypeScript, Three.js (`@react-three/fiber`), GSAP, Framer Motion, and Tailwind CSS.
 
 ## ✨ Features
@@ -85,6 +87,7 @@ npm run lint
 
 ## 📬 Contact
 
+- **Website**: [abhigyan-padhi-portfolio.web.app](https://abhigyan-padhi-portfolio.web.app/)
 - **Email**: [abhigyanpadhi914@gmail.com](mailto:abhigyanpadhi914@gmail.com)
 - **GitHub**: [abhigyanpadhi914-create](https://github.com/abhigyanpadhi914-create)
 - **LinkedIn**: [Abhigyan Padhi](https://www.linkedin.com/in/abhigyan-padhi-75a340386)
