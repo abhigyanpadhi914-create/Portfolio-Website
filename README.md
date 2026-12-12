@@ -1,65 +1,91 @@
-# My Portfolio Website - Overview 🚀
+# Abhigyan Padhi — Portfolio Website
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+Interactive 3D portfolio website for **Abhigyan Padhi**, an Embedded & Robotics Engineer and Creative Developer. Built with React, TypeScript, Three.js (`@react-three/fiber`), GSAP, Framer Motion, and Tailwind CSS.
 
----
+## ✨ Features
 
-## ⚠️ Usage Notice
+- **Interactive 3D Robot Hero (`RobotHero`)**: Procedural 3D robot built with React Three Fiber and Three.js featuring pointer-tracking head and body kinematics, blinking neon-cyan eyes, a heart-eye reaction on click, a custom Fresnel glass capsule shader, and studio contact shadows.
+- **Glassmorphic Antenna Navbar**: Sticky navigation bar with spring-animated hover indicators (`framer-motion`) and direct navigation into the card stack (`TECH SKILLS`, `PROJECTS`, `CONTACT`).
+- **Interactive Technical Dossier (`CardSwapSection`)**: Responsive GSAP-powered 3D card stack that cycles automatically (pauses on hover) or brings any clicked card to the front:
+  - **Tech Skills**: Hardware & Embedded (`ESP32`, `Arduino`, `Raspberry Pi`, `Embedded C/C++`, `I2C`, `SPI`, `UART`), PCB & CAD (`KiCad`, `Fusion 360`, `EasyEDA`), Computer Vision (`OpenCV`, `MediaPipe`), Development (`React`, `Next.js`, `TypeScript`, `Firebase`, `PlatformIO`), and Simulation (`TinkerCAD`, `Wokwi`, `LTspice`, `Proteus`).
+  - **Projects**:
+    - **TARS** — ESP32 & Raspberry Pi Zero 2W AI companion desktop robot with OLED animations, camera integration, and servo-driven expressions.
+    - **SOS Bracelet** — Wearable emergency women's safety device developed for Samsung Solve for Tomorrow 2026.
+    - **ROCKY (Project Hail Mary)** — 2-DOF quadruped robot designed for affordable legged locomotion.
+    - **XY Plotter / CNC Machine** — Arduino-based CNC plotter using GRBL, CNC Shield V3, and NEMA17 stepper motors.
+    - **Hand Gesture Virtual Board** — Real-time hand-tracking drawing application built with OpenCV and MediaPipe.
+  - **Achievements**:
+    - **Samsung Solve for Tomorrow 2026** — Developed the SOS Bracelet wearable safety solution.
+    - **Vibe2Vision International Hackathon** — Top 13 Finalist with SafeSphere.
+    - **RESONANCE – Model Testing Competition** — 3rd Place for engineering model design and testing.
+- **Loading Screen & ClickSpark**: Animated marquee preloader (`BUILDING INTELLIGENT ROBOTS`) and a global canvas-based cyan click-spark effect.
 
-This project is shared for learning purposes only.
+## 🛠️ Tech Stack
 
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
+- **Framework & Language**: React 18, TypeScript, Vite
+- **3D & Shaders**: Three.js, `@react-three/fiber`, `@react-three/drei`, custom GLSL Fresnel shader
+- **Animation & UI**: GSAP, Framer Motion, Tailwind CSS v4, React Icons, React Fast Marquee
+- **Deployment**: Firebase Hosting (`firebase.json`)
 
-If you use parts of the code, you must provide proper credit linking back to the original repository.
+## 📂 Project Structure
 
-Build your own version — don’t just copy.
+```text
+├── public/                 # Static assets (character image, paper texture, models, Draco decoder)
+├── src/
+│   ├── assets/             # Bundled visual assets
+│   ├── components/
+│   │   ├── ui/             # RobotHero, CardSwap, ClickSpark UI components
+│   │   ├── styles/         # Component stylesheets
+│   │   ├── CardSwapSection.tsx
+│   │   ├── Contact.tsx
+│   │   ├── Landing.tsx
+│   │   ├── Loading.tsx
+│   │   └── MainContainer.tsx
+│   ├── context/            # LoadingProvider context
+│   ├── App.tsx
+│   └── main.tsx
+├── firebase.json           # Firebase Hosting rewrite & public directory config
+├── index.html
+├── package.json
+└── vite.config.ts
+```
 
-— Moncy Yohannan
+## 🚀 Getting Started
 
----
+### Prerequisites
 
-## 🛠️ Instructions
+- Node.js (v18+ recommended)
+- npm
 
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
+### Local Development
 
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
+```bash
+# Install dependencies
+npm install
 
----
+# Start the development server
+npm run dev
+```
 
-## ⚙️ Tech Stack
+### Production Build & Preview
 
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
+```bash
+# Type-check and build for production
+npm run build
 
----
+# Preview the production build locally
+npm run preview
+```
 
-## 🎨 Assets Usage
+### Linting
 
-Some 3D assets included in this repository are free to use for learning purposes.
+```bash
+npm run lint
+```
 
-However:
+## 📬 Contact
 
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
-
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
-
----
-
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
-
----
-
-## 📄 License
-
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+- **Email**: [abhigyanpadhi914@gmail.com](mailto:abhigyanpadhi914@gmail.com)
+- **GitHub**: [abhigyanpadhi914-create](https://github.com/abhigyanpadhi914-create)
+- **LinkedIn**: [Abhigyan Padhi](https://www.linkedin.com/in/abhigyan-padhi-75a340386)
+- **Instagram**: [@_abhi.execrashed](https://www.instagram.com/_abhi.execrashed?igsh=MWdqd3d4enhrN2N1eg==)

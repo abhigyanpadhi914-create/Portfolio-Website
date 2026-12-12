@@ -27,7 +27,7 @@ const Contact = () => {
               <a 
                 href="mailto:abhigyanpadhi914@gmail.com" 
                 data-cursor="disable" 
-                className="hover:underline text-black font-extrabold"
+                className="hover:underline text-black font-extrabold break-all"
               >
                 abhigyanpadhi914@gmail.com
               </a>

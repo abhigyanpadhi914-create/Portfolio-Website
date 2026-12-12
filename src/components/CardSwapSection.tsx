@@ -2,10 +2,32 @@ import React from 'react';
 import CardSwap, { Card } from './ui/CardSwap';
 
 export const CardSwapSection: React.FC = () => {
+  const [cardWidth, setCardWidth] = React.useState(520);
+  const [cardHeight, setCardHeight] = React.useState(500);
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      const w = window.innerWidth;
+      if (w < 480) {
+        setCardWidth(Math.min(w - 32, 350));
+        setCardHeight(450);
+      } else if (w < 640) {
+        setCardWidth(Math.min(w - 48, 440));
+        setCardHeight(470);
+      } else {
+        setCardWidth(520);
+        setCardHeight(500);
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <section 
       id="skills"
-      className="relative w-full pt-8 md:pt-12 pb-3 sm:pb-4 px-6 sm:px-12 lg:px-20 flex flex-col lg:flex-row items-center justify-between overflow-hidden border-t-2 border-black/10 gap-10 lg:gap-16 max-w-[1500px] mx-auto"
+      className="relative w-full pt-8 md:pt-12 pb-3 sm:pb-4 px-4 sm:px-12 lg:px-20 flex flex-col lg:flex-row items-center justify-between overflow-hidden border-t-2 border-black/10 gap-10 lg:gap-16 max-w-[1500px] mx-auto"
       style={{
         backgroundImage: "url('./assets/paper-texture.jpg')",
         backgroundSize: "cover",
@@ -19,23 +41,23 @@ export const CardSwapSection: React.FC = () => {
           <div className="inline-block px-4 py-1.5 mb-4 rounded-md bg-black text-white text-xs font-mono font-black tracking-widest uppercase shadow-[3px_3px_0px_#000000]">
             [ 01 // TECHNICAL DOSSIER ]
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black tracking-tight uppercase leading-none mb-4">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-black tracking-tight uppercase leading-none mb-4">
             Skills & Projects
           </h2>
-          <p className="text-sm sm:text-base text-black/80 font-bold leading-relaxed mb-6">
+          <p className="text-xs sm:text-base text-black/80 font-bold leading-relaxed mb-6">
             Interactive card stack cycling through embedded engineering skills, hardware projects, and achievements.
           </p>
         </div>
 
         {/* Character Illustration & Comic Speech Bubble */}
-        <div className="relative -mt-4 sm:-mt-6 md:-mt-8 self-start flex flex-col items-start z-10">
+        <div className="relative mt-2 sm:-mt-6 md:-mt-8 self-center lg:self-start flex flex-col items-center lg:items-start z-10">
           <div className="relative mb-2.5 px-3.5 py-1.5 rounded-2xl bg-white border-2 border-black shadow-[3px_3px_0px_#000000] text-black font-mono font-black text-xs sm:text-sm select-none">
             Heyy! 👋
-            <div className="absolute -bottom-2 left-6 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-black" />
-            <div className="absolute -bottom-[5px] left-[25px] w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-white" />
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-6 lg:translate-x-0 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-black" />
+            <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2 lg:left-[25px] lg:translate-x-0 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-white" />
           </div>
 
-          <div className="w-32 sm:w-36 md:w-40 lg:w-44 pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]">
+          <div className="w-28 sm:w-36 md:w-40 lg:w-44 pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]">
             <img 
               src="/character.png" 
               alt="Abhigyan Character" 
@@ -46,20 +68,20 @@ export const CardSwapSection: React.FC = () => {
       </div>
 
       {/* Right Column: CardSwap Container */}
-      <div className="relative w-full max-w-[620px] h-[560px] sm:h-[580px] flex items-center justify-center lg:justify-end z-10 lg:w-7/12">
+      <div className="relative w-full max-w-[620px] min-h-[480px] sm:h-[580px] flex items-center justify-center lg:justify-end z-10 lg:w-7/12">
         {/* Click Tip Pill */}
-        <div className="absolute -top-4 sm:-top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap px-4 sm:px-5 py-1.5 sm:py-2 rounded-2xl bg-[#f4efe6]/90 backdrop-blur-sm border-2 border-black shadow-[4px_4px_0px_#000000] text-black font-mono font-bold text-xs sm:text-sm flex items-center gap-2 select-none">
+        <div className="absolute -top-4 sm:-top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap px-3 sm:px-5 py-1 sm:py-2 rounded-2xl bg-[#f4efe6]/90 backdrop-blur-sm border-2 border-black shadow-[3px_3px_0px_#000000] text-black font-mono font-bold text-[11px] sm:text-xs md:text-sm flex items-center gap-1.5 sm:gap-2 select-none">
           <span>💡</span> Click any card in the stack to bring it upfront.
         </div>
 
         <CardSwap
-          width={520}
-          height={500}
-          cardDistance={50}
-          verticalDistance={60}
+          width={cardWidth}
+          height={cardHeight}
+          cardDistance={40}
+          verticalDistance={50}
           delay={4500}
           pauseOnHover={true}
-          skewAmount={4}
+          skewAmount={3}
           easing="elastic"
         >
           {/* Card 1: Tech Skills */}
